@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SalvaJá | Plataforma de Certificados</title>
+  <link rel="stylesheet" href="./style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script src="./script.js"></script>
+
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <div class="logo" onclick="switchScreen('landing')">
+        <svg width="38" height="38" viewBox="0 0 38 38" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="38" y2="38" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#2563eb"/>
+              <stop offset="100%" stop-color="#60a5fa"/>
+            </linearGradient>
+          </defs>
+          <circle cx="19" cy="19" r="19" fill="url(#logoGrad)"/>
+          <rect x="10" y="8" width="14" height="18" rx="2.5" fill="white" opacity="0.95"/>
+          <rect x="12.5" y="12" width="9" height="1.5" rx="0.75" fill="#2563eb" opacity="0.7"/>
+          <rect x="12.5" y="15" width="7" height="1.5" rx="0.75" fill="#2563eb" opacity="0.5"/>
+          <rect x="12.5" y="18" width="5" height="1.5" rx="0.75" fill="#2563eb" opacity="0.4"/>
+          <circle cx="26" cy="27" r="7" fill="#071120"/>
+          <circle cx="26" cy="27" r="6" fill="url(#logoGrad)"/>
+          <path d="M22.8 27.2 L25.2 29.6 L29.2 24.8" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+        </svg>
+        Salva<span>Já</span>
+      </div>
+
+      <div class="nav-links" id="nav-unlogged">
+        <a href="#inicio" onclick="switchScreen('landing')">Início</a>
+        <a href="#eventos" onclick="switchScreen('landing')">Recursos</a>
+        <a onclick="switchScreen('login')">Entrar</a>
+        <button class="btn btn-primary" onclick="switchScreen('register')">Cadastrar-se</button>
+      </div>
+
+      <div class="nav-links" id="nav-logged" style="display: none;">
+        <span id="user-display-name" style="color:#60a5fa; font-weight:600;"></span>
+        <button class="btn btn-outline" onclick="logout()">Sair</button>
+      </div>
+    </div>
+  </header>
+
+  <div id="landing" class="screen active">
+    <section class="hero" id="inicio">
+      <div class="hero-content">
+        <div class="hero-text">
+          <h1>Automatize certificados de <span>palestras e eventos</span></h1>
+          <p>
+            Plataforma moderna para universidades, palestrantes e instituições.
+            Gere certificados automaticamente, aplique questionários pós-evento,
+            acompanhe métricas e envie documentos instantaneamente.
+          </p>
+          <div class="hero-buttons">
+            <button class="btn btn-primary" onclick="switchScreen('register')">Criar Evento</button>
+            <button class="btn btn-outline" onclick="switchScreen('register')">Ver Demonstração</button>
+          </div>
+        </div>
+
+        <div class="dashboard-preview">
+          <div class="top-preview">
+            <div class="mini-card"><h3>12.4K</h3><p>Certificados enviados</p></div>
+            <div class="mini-card"><h3>98%</h3><p>Taxa de conclusão</p></div>
+            <div class="mini-card"><h3>450+</h3><p>Instituições cadastradas</p></div>
+          </div>
+          <canvas id="eventChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="eventos">
+      <div class="section-title">
+        <h2>Recursos Profissionais</h2>
+        <p>Plataforma moderna com experiência fluida, responsiva e totalmente funcional.</p>
+      </div>
+      <div class="features">
+        <div class="feature-card" onclick="acessarRecurso('dashboard-organizer', 'org-template')">
+          <div class="feature-icon">📄</div>
+            <h3>Certificados Automáticos</h3>
+            <p>Geração instantânea de certificados personalizados com assinatura digital.</p>
+          </div>
+
+          <div class="feature-card" onclick="acessarRecurso('dashboard-organizer', 'org-home')">
+            <div class="feature-icon">📊</div>
+            <h3>Dashboard Analítico</h3>
+            <p>Visualização de presença, engajamento, taxa de participação e avaliações.</p>
+          </div>
+
+          <div class="feature-card" onclick="acessarRecurso('dashboard-organizer', 'org-eventos')">
+            <div class="feature-icon">🏫</div>
+            <h3>Painel Institucional</h3>
+            <p>Área exclusiva para faculdades, empresas e organizadores gerenciarem eventos.</p>
+          </div>
+
+          <div class="feature-card" onclick="acessarRecurso('dashboard-participant', 'part-historico')">
+            <div class="feature-icon">📝</div>
+            <h3>Questionário Pós-Palestra</h3>
+            <p>Coleta de feedback automática antes da liberação do certificado.</p>
+          </div>
+
+          <div class="feature-card" onclick="switchScreen('register')">
+            <div class="feature-icon">📧</div>
+            <h3>Envio Automático</h3>
+            <p>Certificados enviados diretamente para o e-mail do participante.</p>
+          </div>
+
+          <div class="feature-card" onclick="switchScreen('login')">
+            <div class="feature-icon">🔒</div>
+            <h3>Segurança e Controle</h3>
+            <p>Login seguro, autenticação moderna e controle completo de usuários.</p>
+          </div>
+      </div>
+    </section>
+
+    <section class="section" id="instituicoes">
+      <div class="section-title">
+        <h2>Cadastro</h2>
+        <p>A plataforma possui fluxos específicos para participantes e instituições.</p>
+      </div>
+      <div class="register-section">
+        <div class="register-card">
+          <h3>Cadastro do Participante</h3>
+          <p>Ideal para alunos, ouvintes e participantes de palestras.</p>
+          <ul>
+            <li>Inscrição rápida em eventos</li>
+            <li>Histórico de certificados</li>
+            <li>Perfil personalizado</li>
+            <li>Questionários automáticos</li>
+            <li>Download de certificados</li>
+          </ul>
+          <button class="btn btn-primary" onclick="switchScreen('register')">Criar Conta de Participante</button>
+        </div>
+        <div class="register-card">
+          <h3>Cadastro da Instituição</h3>
+          <p>Perfeito para universidades, empresas e organizadores de eventos.</p>
+          <ul>
+            <li>Criação ilimitada de eventos</li>
+            <li>Upload de modelos personalizados</li>
+            <li>Relatórios completos</li>
+            <li>Gerenciamento de palestrantes</li>
+            <li>Controle de presença e transmissão</li>
+          </ul>
+          <button class="btn btn-primary" onclick="switchScreen('register')">Cadastrar Instituição</button>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="login" class="screen">
+    <div class="questionnaire-box auth-card">
+      <h3>Login</h3>
+      <p>Insira suas credenciais para acessar os módulos de serviço.</p>
+      <form onsubmit="handleLogin(event)">
+        <div class="question">
+          <label>Email:</label>
+          <input type="email" id="login-email" required placeholder="exemplo@ucsal.br">
+        </div>
+        <div class="question">
+          <label>Senha:</label>
+          <input type="password" id="login-password" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Entrar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="register" class="screen">
+    <div class="questionnaire-box auth-card">
+      <h3>Criar Conta</h3>
+      <p>Selecione seu perfil operacional no sistema SalvaJá.</p>
+      <form onsubmit="handleRegister(event)">
+        <div class="question">
+          <label>Nome Completo:</label>
+          <input type="text" id="reg-nome" required>
+        </div>
+        <div class="question">
+          <label>Email:</label>
+          <input type="email" id="reg-email" required>
+        </div>
+        <div class="question">
+          <label>Senha:</label>
+          <input type="password" id="reg-password" required>
+        </div>
+        <div class="question">
+          <label>Tipo de Conta:</label>
+          <select id="reg-tipo">
+            <option value="organizador">Organizador (Palestrante / Instituição)</option>
+            <option value="participante">Participante (Ouvinte / Aluno)</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%;">Cadastrar</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="dashboard-organizer" class="screen">
+    <section class="section">
+      <div class="dashboard-area">
+        <aside class="sidebar">
+          <h3>Menu Organizador</h3>
+          <ul>
+            <li class="active" onclick="switchAbaOrg('org-home')">Dashboard</li>
+            <li onclick="switchAbaOrg('org-eventos')">Gerenciar Eventos</li>
+            <li onclick="switchAbaOrg('org-template')">Modelos de Certificado</li>
+            <li onclick="switchAbaOrg('org-premium')">Planos & Assinatura</li>
+            <li onclick="switchAbaOrg('org-config')">Configurações</li>
+          </ul>
+        </aside>
+
+        <div class="main-dashboard">
+          <div id="org-home" class="aba-org">
+            <div class="stats-grid">
+              <div class="stat-box"><h4>Eventos Ativos</h4><h2 id="lbl-total-eventos">3</h2></div>
+              <div class="stat-box"><h4>Participantes Inscritos</h4><h2>5.326</h2></div>
+              <div class="stat-box"><h4>Certificados Enviados</h4><h2>4.970</h2></div>
+              <div class="stat-box"><h4>Status do Sistema</h4><h2>Online</h2></div>
+            </div>
+            <div class="chart-box" style="margin-top:20px;">
+              <h3>Engajamento dos Eventos</h3><br>
+              <canvas id="analyticsChart"></canvas>
+            </div>
+          </div>
+
+          <div id="org-eventos" class="aba-org" style="display:none;">
+            <div class="table-box">
+              <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:15px;">
+                <h3>Controle de Palestras</h3>
+                <button class="btn btn-primary" onclick="toggleFormEvento()">+ Novo Evento</button>
+              </div>
+
+              <div id="box-novo-evento" style="display:none; background:rgba(255,255,255,0.02); padding:20px; border-radius:14px; margin-bottom:20px; border:1px solid var(--border);">
+                <div class="question"><label>Título da Palestra</label><input type="text" id="new-ev-title"></div>
+                <div class="question"><label>Data da Realização</label><input type="date" id="new-ev-date"></div>
+                <div class="question"><label>Importar Lista de Participantes (Um e-mail por linha - RF03)</label>
+                  <textarea id="new-ev-list" placeholder="aluno1@ucsal.br&#10;aluno2@ucsal.br"></textarea>
+                </div>
+                <button class="btn btn-primary" onclick="salvarNovoEvento()">Salvar e Processar</button>
+              </div>
+
+              <table>
+                <thead>
+                  <tr><th>Evento</th><th>Data</th><th>Participantes</th><th>Status</th></tr>
+                </thead>
+                <tbody id="tbl-organizer-events">
+                  </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="org-template" class="aba-org" style="display:none;">
+            <div class="chart-box">
+              <h3>Upload e Configuração Dinâmica do Modelo</h3>
+              <p style="color:var(--muted); margin-bottom:20px;">Envie o layout base (imagem) e veja a renderização de campos dinâmicos.</p>
+    
+              <div class="question">
+                <label>Arte de Fundo do Certificado (Recomendado: PNG ou JPG em formato paisagem)</label>
+                <input type="file" id="cert-bg-upload" accept="image/png, image/jpeg" onchange="uploadCertificateBackground(event)" style="background: rgba(255,255,255,0.04); color: white; padding: 12px; border-radius: 14px; border: 1px dashed rgba(255,255,255,0.2); width: 100%; cursor: pointer;">
+              </div>
+
+              <div class="question">
+                <label>Texto do Certificado (Use marcas como {NOME} e {PALESTRA})</label>
+                <input type="text" id="cert-text-input" value="Certificamos que {NOME} participou com êxito da palestra {PALESTRA}." oninput="updateCertPreview()">
+              </div>
+
+              <div class="cert-preview-frame" id="cert-preview-frame" style="transition: background 0.3s ease;">
+                <div style="background: rgba(255,255,255,0.85); padding: 30px; border-radius: 8px; box-shadow: 0 10px 30px rgba(0,0,0,0.1);">
+                  <h1 style="font-family:'Inter'; font-weight:800; color:#071120; margin-bottom:20px;">CERTIFICADO DE PARTICIPAÇÃO</h1>
+                  <p id="cert-preview-text" style="font-size:1.1rem; line-height:1.6; color:#333;">Certificamos que [Nome do Participante] participou com êxito da palestra [Título Automatizado].</p>
+                  <div style="margin-top:40px; display:flex; justify-content:space-between; font-size:0.8rem; color:#555;">
+                    <span>______________________<br>Assinatura do Palestrante</span>
+                    <span>Chave de Validação QR: SVJ-2026-X9</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="org-premium" class="aba-org" style="display:none;">
+            <div class="register-section">
+              <div class="register-card">
+                <h3>Plano Gratuito</h3><h2>R$ 0,00</h2><br>
+                <ul><li>Até 3 eventos simultâneos</li><li>Modelos padrões de sistema</li><li>Envio em lote manual</li></ul>
+                <button class="btn btn-outline" style="width:100%; cursor:default;">Plano Ativo</button>
+              </div>
+              <div class="register-card" style="border-color:#60a5fa;">
+                <h3>Plano Premium ✨</h3><h2>R$ 49,90<span style="font-size:1rem; color:var(--muted);">/mês</span></h2><br>
+                <ul><li>Eventos ilimitados</li><li>Dashboard analítico avançado</li><li>Geração pós-evento via QR Code</li></ul>
+                <button class="btn btn-primary" style="width:100%;" onclick="openPaymentMock()">Assinar Agora</button>
+              </div>
+            </div>
+
+            <div id="payment-mock" class="chart-box" style="display:none; margin-top:30px;">
+              <h3>Finalizar Assinatura Premium</h3>
+              <div class="question" style="margin-top:15px;">
+                <label>Forma de Pagamento</label>
+                <select id="pay-method"><option>Pix (Liberação Instantânea)</option><option>Cartão de Crédito</option><option>Boleto Bancário</option></select>
+              </div>
+              <button class="btn btn-primary" onclick="confirmPaymentMock()">Confirmar Pagamento</button>
+            </div>
+          </div>
+
+          <div id="org-config" class="aba-org" style="display:none;">
+            <div class="table-box">
+              <h3>Painel de Configurações do Usuário</h3><br>
+              <div class="question"><label>Notificações por Email</label><select><option>Ativado</option><option>Desativado</option></select></div>
+              <div class="question"><label>Lembretes de palestras inscritas</label><select><option>Ativado</option><option>Desativado</option></select></div>
+              <div class="question"><label>Idioma do Sistema</label><select><option>Português (Brasil)</option><option>English</option></select></div>
+              <div class="question"><label>Autenticação em Dois Fatores (2FA)</label><select><option>Desativado</option><option>Ativado</option></select></div>
+              <br>
+              <button class="btn btn-primary" onclick="alert('Configurações atualizadas!')">Salvar Preferências</button>
+              <button class="btn btn-outline" style="color:#ef4444; border-color:#ef4444; float:right;" onclick="alert('Conta excluída conforme RF13.')">Excluir Conta</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <div id="dashboard-participant" class="screen">
+    <section class="section">
+      <div class="dashboard-area">
+        <aside class="sidebar">
+          <h3>Menu Ouvinte</h3>
+          <ul>
+            <li class="active" onclick="switchAbaPart('part-inscricoes')">Palestras Disponíveis</li>
+            <li onclick="switchAbaPart('part-historico')">Minhas Palestras</li>
+          </ul>
+        </aside>
+
+        <div class="main-dashboard">
+          <div id="part-inscricoes" class="aba-part">
+            <div class="table-box">
+              <h3>Palestras com Inscrições Abertas</h3>
+              <table>
+                <thead>
+                  <tr><th>Palestra</th><th>Organizador</th><th>Carga Horária</th><th>Inscrição</th></tr>
+                </thead>
+                <tbody id="tbl-available-events">
+                  </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="part-historico" class="aba-part" style="display:none;">
+            <div class="table-box">
+              <h3>Meu Histórico Documental</h3>
+              <table>
+                <thead>
+                  <tr><th>Palestra</th><th>Status Presença</th><th>Certificado</th></tr>
+                </thead>
+                <tbody id="tbl-attended-events">
+                  </tbody>
+              </table>
+            </div>
+
+            <div id="box-questionario-original" class="questionnaire-box" style="display:none; margin-top:30px;">
+              <h3>Questionário Pós-Palestra</h3>
+              <p>Após o término do evento, os participantes precisam responder o formulário antes da liberação do certificado.</p>
+              <form id="quizForm">
+                <div class="question">
+                  <label>1. Qual foi o principal tema abordado na palestra?</label>
+                  <input type="text" id="q1" placeholder="Digite a resposta correta">
+                </div>
+                <div class="question">
+                  <label>2. Quem foi o palestrante principal?</label>
+                  <input type="text" id="q2" placeholder="Digite o nome do palestrante">
+                </div>
+                <div class="question">
+                  <label>3. Qual assunto foi discutido na parte final da palestra?</label>
+                  <textarea id="q3" placeholder="Explique resumidamente..."></textarea>
+                </div>
+                <div class="question">
+                  <label>4. Você realmente assistiu a palestra completa?</label>
+                  <select id="q4">
+                    <option value="">Selecione</option>
+                    <option>Sim</option>
+                    <option>Não</option>
+                  </select>
+                </div>
+                <button class="btn btn-primary" type="button" onclick="submitQuestionnaire()">
+                  Enviar Avaliação
+                </button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer id="contato">
+    © 2026 SalvaJá — Plataforma Inteligente de Certificados e Eventos.
+  </footer>
+ 
+</body>
+</html>
